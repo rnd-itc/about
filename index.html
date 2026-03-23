@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הבית שלנו — חוסן משפחתי</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #2ABFAC;
+    --teal-dark: #1EA899;
+    --teal-light: #E6F9F6;
+    --warm-bg: #FFF8F2;
+    --pink: #F8B4C8;
+    --pink-light: #FFF0F5;
+    --yellow: #FFE082;
+    --yellow-light: #FFFDE7;
+    --blue-light: #E3F2FD;
+    --purple-light: #F3E5F5;
+    --green-light: #E8F5E9;
+    --orange-light: #FFF3E0;
+    --text-dark: #2D3748;
+    --text-mid: #4A5568;
+    --text-light: #718096;
+    --shadow-soft: 0 4px 20px rgba(0,0,0,0.06);
+    --shadow-card: 0 8px 30px rgba(42,191,172,0.1);
+    --radius: 20px;
+    --radius-sm: 14px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--warm-bg);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, var(--teal) 0%, var(--teal-dark) 50%, #178F7E 100%);
+    padding: 50px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -30%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -20%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 18px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-icon {
+    font-size: 56px;
+    margin-bottom: 12px;
+    display: block;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .hero h1 {
+    font-size: 34px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .hero h2 {
+    font-size: 17px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0;
+  }
+
+  .hero-wave {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+  }
+
+  /* Content */
+  .content {
+    padding: 30px 20px 40px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 28px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+
+  .section p {
+    font-size: 15.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  /* Intro card */
+  .intro-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 28px;
+    border: 1px solid rgba(42,191,172,0.1);
+  }
+
+  .intro-card .logo-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .itc-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .logo-text {
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  .intro-card p {
+    font-size: 15.5px;
+    color: var(--text-mid);
+    line-height: 1.85;
+  }
+
+  /* Audience grid */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .audience-chip {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s;
+    border: 1.5px solid transparent;
+  }
+
+  .audience-chip:nth-child(1) { background: var(--blue-light); border-color: #BBDEFB; }
+  .audience-chip:nth-child(2) { background: var(--pink-light); border-color: #F8BBD0; }
+  .audience-chip:nth-child(3) { background: var(--yellow-light); border-color: #FFE082; }
+  .audience-chip:nth-child(4) { background: var(--purple-light); border-color: #CE93D8; }
+  .audience-chip:nth-child(5) { background: var(--green-light); border-color: #A5D6A7; }
+  .audience-chip:nth-child(6) { background: var(--orange-light); border-color: #FFCC80; }
+  .audience-chip:nth-child(7) { background: var(--teal-light); border-color: #80CBC4; }
+  .audience-chip:nth-child(8) { background: #FFF0F0; border-color: #EF9A9A; }
+
+  .audience-chip .chip-emoji {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .audience-chip .chip-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .audience-chip .chip-sub {
+    font-size: 11.5px;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* Feature list */
+  .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: white;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .feature-item .f-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .feature-item .f-text {
+    font-size: 14.5px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .feature-item .f-text strong {
+    color: var(--text-dark);
+    font-weight: 700;
+  }
+
+  /* Navigation tip */
+  .nav-tip {
+    background: linear-gradient(135deg, #E0F7F5 0%, #F0FBF9 100%);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-top: 14px;
+    border: 1.5px solid rgba(42,191,172,0.2);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .nav-tip .tip-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .nav-tip p {
+    font-size: 14.5px;
+    color: var(--teal-dark);
+    line-height: 1.75;
+    font-weight: 500;
+  }
+
+  /* Purpose card */
+  .purpose-card {
+    background: linear-gradient(160deg, var(--teal) 0%, var(--teal-dark) 100%);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .purpose-card::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    width: 120px;
+    height: 120px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .purpose-card .purpose-emoji {
+    font-size: 40px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .purpose-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 10px;
+  }
+
+  .purpose-card p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.85;
+    font-weight: 400;
+  }
+
+  /* Hotline */
+  .hotline-bar {
+    background: white;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-top: 28px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1.5px solid #F8B4C8;
+  }
+
+  .hotline-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hotline-icon {
+    font-size: 24px;
+  }
+
+  .hotline-label {
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 400;
+  }
+
+  .hotline-number {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--teal-dark);
+    letter-spacing: 1px;
+    direction: ltr;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12.5px;
+    color: var(--text-light);
+  }
+
+  .footer .itc-dots {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin-bottom: 8px;
+  }
+
+  .footer .itc-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+
+  /* About card */
+  .about-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 28px;
+    border: 1px solid rgba(42,191,172,0.12);
+    animation: fadeUp 0.5s ease 0.15s both;
+  }
+
+  .about-card p {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.85;
+    margin-bottom: 10px;
+  }
+
+  .about-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .pillar {
+    background: var(--teal-light);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--teal-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pillar span {
+    font-size: 20px;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-card { animation: fadeUp 0.5s ease 0.1s both; }
+  .section:nth-child(1) { animation: fadeUp 0.5s ease 0.2s both; }
+  .section:nth-child(2) { animation: fadeUp 0.5s ease 0.3s both; }
+  .section:nth-child(3) { animation: fadeUp 0.5s ease 0.4s both; }
+  .purpose-card { animation: fadeUp 0.5s ease 0.5s both; }
+  .hotline-bar { animation: fadeUp 0.5s ease 0.6s both; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="hero-badge">הקואליציה הישראלית לטראומה</span>
+  <span class="hero-icon">❤️</span>
+  <h1>הבית שלנו</h1>
+  <h2>חוסן משפחתי במצבי חירום ושגרה</h2>
+  <svg class="hero-wave" viewBox="0 0 1440 40" preserveAspectRatio="none">
+    <path d="M0,20 C360,45 720,0 1440,20 L1440,40 L0,40 Z" fill="#FFF8F2"/>
+  </svg>
+</header>
+
+<main class="content">
+
+  <div class="intro-card">
+    <div class="logo-line">
+      <div style="display:flex;gap:2px;">
+        <span class="itc-dot" style="background:#E84393;"></span>
+        <span class="itc-dot" style="background:#FDCB6E;"></span>
+        <span class="itc-dot" style="background:#00B894;"></span>
+        <span class="itc-dot" style="background:#6C5CE7;"></span>
+        <span class="itc-dot" style="background:#0984E3;"></span>
+        <span class="itc-dot" style="background:#E17055;"></span>
+      </div>
+      <span class="logo-text">ITC — הקואליציה הישראלית לטראומה</span>
+    </div>
+    <p>
+      אפליקציה לכל המשפחה שמציעה ארגז כלים מקיף — משחקים, תרגילים, מידע ופעילויות משותפות — לחיזוק החוסן המשפחתי בזמן חירום וגם בשגרה שאחריו.
+    </p>
+  </div>
+
+  <!-- קצת עלינו -->
+  <div class="about-card">
+    <div class="section-header">
+      <div class="section-icon" style="background: var(--teal-light);">🌐</div>
+      <h3 class="section-title">קצת עלינו</h3>
+    </div>
+    <p>
+      הקואליציה הישראלית לטראומה היא שותפות ארצית של ארגונים מובילים הפועלים לחיזוק החוסן ולהתמודדות עם טראומה בשגרה ובחירום.
+    </p>
+    <p>
+      פעילותה משלבת פיתוח ידע מקצועי, הכשרה והדרכה לאנשי מקצוע, והפעלת מענים בשטח בשלושה מישורים מרכזיים:
+    </p>
+    <div class="about-pillars">
+      <div class="pillar"><span>🩺</span> טיפול קליני ממוקד טראומה</div>
+      <div class="pillar"><span>🏛️</span> חוסן ארגוני ורשותי</div>
+      <div class="pillar"><span>🤝</span> חוסן קהילתי</div>
+    </div>
+    <p>
+      באמצעות שיתופי פעולה רחבים וניסיון מצטבר מהשטח, הקואליציה מקדמת מענים מותאמים לאוכלוסיות מגוונות בישראל ובעולם.
+    </p>
+  </div>
+
+  <!-- למי מתאימה -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background: var(--blue-light);">👨‍👩‍👧‍👦</div>
+      <h3 class="section-title">למי מתאימה?</h3>
+    </div>
+    <p>האפליקציה מחולקת למדורים מותאמים לכל בני המשפחה:</p>
+    <div class="audience-grid">
+      <div class="audience-chip">
+        <span class="chip-emoji">🧒</span>
+        <div class="chip-label">ילדים</div>
+        <div class="chip-sub">גילאי 3–11</div>
+      </div>
+      <div class="audience-chip">
+        <span class="chip-emoji">🧑‍🎓</span>
+        <div class="chip-label">נוער</div>
+        <div class="chip-sub">12+</div>
+      </div>
+      <div class="audience-chip">
+        <span class="chip-emoji">👩‍👦</span>
+        <div class="chip-label">הורים</div>
+        <div class="chip-sub">שחיקה וויסות</div>
+      </div>
+      <div class="audience-chip">
+        <span class="chip-emoji">👴👵</span>
+        <div class="chip-label">סבים וסבתות</div>
+        <div class="chip-sub">זכרונות וכוח</div>
+      </div>
+      <div class="audience-chip">
+        <span class="chip-emoji">📚</span>
+        <div class="chip-label">סטודנטים</div>
+        <div class="chip-sub">למידה בחירום</div>
+      </div>
+      <div class="audience-chip">
+        <span class="chip-emoji">⭐</span>
+        <div class="chip-label">מילואים</div>
+        <div class="chip-sub">ניהול וחיבור</div>
+      </div>
+      <div class="audience-chip">
+        <span class="chip-emoji">🏠</span>
+        <div class="chip-label">במ"ד</div>
+        <div class="chip-sub">רוגע ומשחקים</div>
+      </div>
+      <div class="audience-chip">
+        <span class="chip-emoji">🤝</span>
+        <div class="chip-label">כל המשפחה</div>
+        <div class="chip-sub">כלים ביחד</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- מה בפנים -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background: var(--yellow-light);">🧰</div>
+      <h3 class="section-title">מה בפנים?</h3>
+    </div>
+    <div class="feature-list">
+      <div class="feature-item">
+        <span class="f-icon">🫧</span>
+        <span class="f-text"><strong>תרגילי נשימה והרגעה</strong> — נשימת דוב לילדים, נשימה סרעפתית, ועוד</span>
+      </div>
+      <div class="feature-item">
+        <span class="f-icon">🎮</span>
+        <span class="f-text"><strong>משחקים ואתגרים</strong> — משחק זיכרון, אתגר יומי, מפת אוצר, ועוד</span>
+      </div>
+      <div class="feature-item">
+        <span class="f-icon">🎨</span>
+        <span class="f-text"><strong>כלי ויסות רגשי</strong> — ציור רגשות, סריקת גוף, מעגלי שליטה</span>
+      </div>
+      <div class="feature-item">
+        <span class="f-icon">👨‍👩‍👧</span>
+        <span class="f-text"><strong>פעילויות משפחתיות</strong> — DJ הרגשות, הממ"ד הכי מגניב, כוחות-על</span>
+      </div>
+      <div class="feature-item">
+        <span class="f-icon">🚨</span>
+        <span class="f-text"><strong>פרוטוקול ממ"ד</strong> — מדריך צעד אחר צעד לזמן אזעקה</span>
+      </div>
+      <div class="feature-item">
+        <span class="f-icon">🪖</span>
+        <span class="f-text"><strong>מדריך לחוזרים</strong> — כלים למשפחה ולחוזר/ת מהמילואים</span>
+      </div>
+      <div class="feature-item">
+        <span class="f-icon">🧠</span>
+        <span class="f-text"><strong>מידע פסיכו-חינוכי</strong> — מה קורה במוח בחירום, הסברים מותאמי גיל</span>
+      </div>
+      <div class="feature-item">
+        <span class="f-icon">📓</span>
+        <span class="f-text"><strong>יומנים אישיים</strong> — יומן כתוב, יומן מצויר, צ'ק ליסט יומי</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- איך משתמשים -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background: var(--purple-light);">📱</div>
+      <h3 class="section-title">איך משתמשים?</h3>
+    </div>
+    <p>
+      בוחרים את המדור המתאים מעמוד הבית, ומתוכו בוחרים כלי או פעילות. אפשר להשתמש ביחד כמשפחה או לבד.
+    </p>
+    <div class="nav-tip">
+      <span class="tip-icon">☰</span>
+      <p>
+        ניתן לנווט בין כל המדורים בכל רגע באמצעות <strong>תפריט הניווט</strong> שבפינה העליונה של המסך.
+      </p>
+    </div>
+    <p style="margin-top: 14px;">
+      בתחתית כל מסך יש גישה מהירה <strong>למוקדי סיוע נפשי</strong> — תמיד במרחק לחיצה.
+    </p>
+  </div>
+
+  <!-- למה נועדה -->
+  <div class="purpose-card">
+    <span class="purpose-emoji">💛</span>
+    <h3>למה היא נועדה?</h3>
+    <p>
+      לחזק את תחושת הביטחון, החיבור והשליטה של כל בני המשפחה — בזמן חירום וגם בשגרה שאחריו.
+    </p>
+  </div>
+
+  <!-- מוקד -->
+  <div class="hotline-bar">
+    <div class="hotline-info">
+      <span class="hotline-icon">📞</span>
+      <div>
+        <div class="hotline-label">מוקד מרכז חוסן ארצי</div>
+        <div class="hotline-number">*5486</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="itc-dots">
+    <span style="background:#E84393;"></span>
+    <span style="background:#FDCB6E;"></span>
+    <span style="background:#00B894;"></span>
+    <span style="background:#6C5CE7;"></span>
+    <span style="background:#0984E3;"></span>
+    <span style="background:#E17055;"></span>
+  </div>
+  הקואליציה הישראלית לטראומה — ITC
+</footer>
+
+</body>
+</html>
